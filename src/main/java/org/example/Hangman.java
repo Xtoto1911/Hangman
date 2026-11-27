@@ -1,77 +1,26 @@
 package org.example;
 
-public enum Hangman {
+public class Hangman {
+    private int mistakes;
 
-    STAGE_0("""
-         +---+
-         |   |
-         |
-         |
-         |
-        =========
-        """),
+    private static final int MAX_MISTAKES = HangmanState.values().length - 1;
 
-    STAGE_1("""
-         +---+
-         |   |
-         |   O
-         |
-         |
-        =========
-        """),
+    public void addMistakes() {
+        if (mistakes < MAX_MISTAKES) {
+            mistakes++;
+        }
+    }
 
-    STAGE_2("""
-         +---+
-         |   |
-         |   O
-         |   |
-         |
-        =========
-        """),
+    public int getMistakes() {
+        return mistakes;
+    }
 
-    STAGE_3("""
-         +---+
-         |   |
-         |   O
-         |  /|
-         |
-        =========
-        """),
-
-    STAGE_4("""
-         +---+
-         |   |
-         |   O
-         |  /|\\
-         |
-        =========
-        """),
-
-    STAGE_5("""
-         +---+
-         |   |
-         |   O
-         |  /|\\
-         |  /
-        =========
-        """),
-
-    STAGE_6("""
-         +---+
-         |   |
-         |   O
-         |  /|\\
-         |  / \\
-        =========
-        """);
-
-    private final String picture;
-
-    Hangman(String picture) {
-        this.picture = picture;
+    public boolean isDead() {
+        return mistakes >= MAX_MISTAKES;
     }
 
     public String getPicture() {
-        return picture;
+        return HangmanState.values()[mistakes].getPicture();
     }
+
 }

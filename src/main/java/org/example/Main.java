@@ -4,8 +4,6 @@ import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() throws InterruptedException {
         boolean isRunning = true;
@@ -42,7 +40,7 @@ public class Main {
         boolean isGameRunning = true;
         while (isGameRunning) {
             clearConsole();
-            IO.println(Hangman.values()[mistake].getPicture());
+            IO.println(HangmanState.values()[mistake].getPicture());
             IO.println(getHiddenWord(word, answers));
 
             if (isWordGuessed(word, answers)) {
